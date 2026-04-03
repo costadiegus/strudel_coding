@@ -1,0 +1,137 @@
+// Exemplos baseados na seção "Workshop Recap" do workshop oficial
+// https://strudel.cc/workshop/recap/
+// Revisão completa de todas as funções e conceitos aprendidos
+
+// MINI-NOTATION
+
+// Sequência básica
+sound("bd bd sd hh bd cp sd hh")
+
+// Número de amostra
+sound("hh:0 hh:1 hh:2 hh:3")
+
+// Pausas
+sound("metal ~ jazz jazz:1")
+
+// Sub-sequências
+sound("bd wind [metal jazz] hh")
+
+// Sub-sub-sequências
+sound("bd [metal [jazz sd]]")
+
+// Acelerar
+sound("bd sd*2 cp*3")
+
+// Paralelo
+sound("bd*2, hh*2 [hh oh]")
+
+// Desacelerar
+note("[c a f e]/2")
+
+// Alternar
+note("c <e g>")
+
+// Elongar
+note("c@3 e")
+
+// Replicar
+note("c!3 e")
+
+// SONS
+
+// Som básico
+sound("bd sd")
+
+// Banco de bateria
+sound("bd sd").bank("RolandTR909")
+
+// Selecionar amostra
+n("0 1 4 2").sound("jazz")
+
+// NOTAS
+
+// Notas com números ou letras
+note("b g e c").sound("piano")
+
+// Notas em escala
+n("6 4 2 0").scale("C:minor").sound("piano")
+
+// Múltiplos padrões em paralelo
+$: s("bd sd") $: note("c eb g")
+
+// EFEITOS DE ÁUDIO
+
+// Filtro passa-baixa
+note("c2 c3 c2 c3").s("sawtooth").lpf("400 2000")
+
+// Vowel
+note("c3 eb3 g3").s("sawtooth").vowel("<a e i o>")
+
+// Ganho
+s("hh*16").gain("[.25 1]*4")
+
+// Delay
+s("bd rim bd cp").delay(.5)
+
+// Room (reverb)
+s("bd rim bd cp").room(.5)
+
+// Pan
+s("bd rim bd cp").pan("0 1")
+
+// Speed
+s("bd rim bd cp").speed("<1 2 -1 -2>")
+
+// Range
+s("hh*32").lpf(saw.range(200,4000))
+
+// EFEITOS DE PADRÃO
+
+// Tempo
+setcpm(45); sound("bd sd [~ bd] sd")
+
+// Fast
+sound("bd sd [~ bd] sd").fast(2)
+
+// Slow
+sound("bd sd [~ bd] sd").slow(2)
+
+// Reverse
+n("0 2 4 6").scale("C:minor").rev()
+
+// Jux
+n("0 2 4 6").scale("C:minor").jux(rev)
+
+// Add
+n("0 2 4 6".add("<0 1 2 1>")).scale("C:minor")
+
+// Ply
+s("bd sd").ply("<1 2 3>")
+
+// Off
+s("bd sd, hh*4").off(1/8, x=>x.speed(2))
+
+// EXEMPLOS COMPLETOS
+
+// Música completa com todos os conceitos
+setcpm(60)
+
+// Baixo
+$: note("<[c2 c3]*4 [bb1 bb2]*4 [f2 f3]*4 [eb2 eb3]*4>")
+.sound("gm_synth_bass_1").lpf(800)
+
+// Melodia
+$: n("<0 -3>, 2 4 <[6,8] [7,9]>")
+.scale("<C:major D:mixolydian>/4")
+.sound("piano").room(.3)
+
+// Bateria
+$: sound("bd*4, [~ <sd cp>]*2, [~ hh]*4")
+.bank("RolandTR909")
+
+// Efeitos adicionais
+$: sound("hh*16").gain(sine.range(0.1, 0.8)).pan(saw)
+
+// Com pattern effects
+$: n("0 2 4 6 ~ 7 9 5").scale("C:minor").jux(rev).room(.5)
+$: n("0 2 4 6".add("<0 1 2 1>")).scale("C:minor").ply(2).delay(.25)

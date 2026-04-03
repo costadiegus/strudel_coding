@@ -1,0 +1,102 @@
+// Exemplos baseados na seção "First Effects" do workshop oficial
+// https://strudel.cc/workshop/first-effects/
+// Exemplos práticos de efeitos de áudio básicos
+
+// Filtro passa-baixa (lpf)
+note("<[c2 c3]*4 [bb1 bb2]*4 [f2 f3]*4 [eb2 eb3]*4>")
+.sound("sawtooth").lpf(800)
+
+// Valores diferentes: 200 (abafado), 5000 (brilhante)
+
+// Padronizar filtro
+note("<[c2 c3]*4 [bb1 bb2]*4 [f2 f3]*4 [eb2 eb3]*4>")
+.sound("sawtooth").lpf("200 1000 200 1000")
+
+// Vowel (formante vocal)
+note("<[c3,g3,e4] [bb2,f3,d4] [a2,f3,c4] [bb2,g3,eb4]>")
+.sound("sawtooth").vowel("<a e i o>")
+
+// Vowels disponíveis: a, e, i, o, u
+
+// Ganho (volume)
+$: sound("hh*16").gain("[.25 1]*4")
+$: sound("bd*4,[~ sd:1]*2")
+
+// Envelope ADSR
+note("c3 bb2 f3 eb3")
+.sound("sawtooth").lpf(600)
+.attack(.1)
+.decay(.1)
+.sustain(.25)
+.release(.2)
+
+// Valores ADSR:
+// attack: 0 (sem ataque) vs 0.5 (ataque lento)
+// decay: 0 (sem decaimento) vs 0.5 (decaimento lento)
+// sustain: 1 (sustentado) vs 0.25 (baixo) vs 0 (sem sustain)
+// release: 0 (corte imediato) vs 0.5 (release lento) vs 1 (release longo)
+
+// Notação curta ADSR
+note("c3 bb2 f3 eb3")
+.sound("sawtooth").lpf(600)
+.adsr(".1:.1:.5:.2")
+
+// Delay (eco)
+$: note("[~ [<[d3,a3,f4]!2 [d3,bb3,g4]!2> ~]]*2")
+.sound("gm_electric_guitar_muted").delay(.5)
+$: sound("bd rim").bank("RolandTR707").delay(".5")
+
+// Delay com feedback: .delay(".8:.125") - segundo número é feedback
+// Delay com tempo variável: .delay(".8:.06:.8") - terceiro número é tempo do delay
+
+// Room (reverb)
+n("<4 [3@3 4] [<2 0> ~@16] ~>")
+.scale("D4:minor").sound("gm_accordion:2")
+.room(2)
+
+// Valores de room: 0 (sem reverb) a valores altos (muito reverberante)
+
+// Música dub pequena
+$: note("[~ [<[d3,a3,f4]!2 [d3,bb3,g4]!2> ~]]*2")
+.sound("gm_electric_guitar_muted").delay(.5)
+$: sound("bd rim").bank("RolandTR707").delay(.5)
+$: n("<4 [3@3 4] [<2 0> ~@16] ~>")
+.scale("D4:minor").sound("gm_accordion:2")
+.room(2).gain(.5)
+
+// Adicionar baixo
+$: note("[~ [<[d3,a3,f4]!2 [d3,bb3,g4]!2> ~]]*2")
+.sound("gm_electric_guitar_muted").delay(.5)
+$: sound("bd rim").bank("RolandTR707").delay(.5)
+$: n("<4 [3@3 4] [<2 0> ~@16] ~>")
+.scale("D4:minor").sound("gm_accordion:2")
+.room(2).gain(.4)
+$: n("[0 [~ 0] 4 [3 2] [0 ~] [0 ~] <0 2> ~]/2")
+.scale("D2:minor")
+.sound("sawtooth,triangle").lpf(800)
+
+// Pan (panorama)
+sound("numbers:1 numbers:2 numbers:3 numbers:4")
+.pan("0 0.3 .6 1")
+
+// Speed (velocidade de reprodução)
+sound("bd rim [~ bd] rim").speed("<1 2 -1 -2>").room(.2)
+
+// Fast/Slow (equivalente a * e / na mini-notação)
+sound("bd rim [~ bd] rim").slow(2)
+
+// Padronizar fast
+sound("bd rim [~ bd] rim").fast("<1 [2 4]>")
+
+// Modulação com sinais
+sound("hh*16").gain(sine)
+
+// Formas de onda: sine, saw, square, tri, rand, perlin
+
+// Definir alcance
+sound("hh*16").lpf(saw.range(500, 2000))
+
+// Modulação lenta
+note("<[c2 c3]*4 [bb1 bb2]*4 [f2 f3]*4 [eb2 eb3]*4>")
+.sound("sawtooth")
+.lpf(sine.range(100, 2000).slow(4))

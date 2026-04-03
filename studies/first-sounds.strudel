@@ -1,0 +1,111 @@
+// Exemplos baseados na seção "First Sounds" do workshop oficial
+// https://strudel.cc/workshop/first-sounds/
+// Exemplos práticos de sons básicos, bateria e sequências
+
+// Primeiro som básico
+sound("casio")
+
+// Mudar para metal
+sound("metal")
+
+// Sons disponíveis: insect wind jazz metal east crow casio space numbers
+
+// Selecionar amostra específica
+sound("casio:1")
+
+// Bateria básica
+sound("bd hh sd oh")
+
+// Mudar banco de bateria
+sound("bd hh sd oh").bank("RolandTR909")
+
+// Outros bancos: AkaiLinn, RhythmAce, RolandTR808, RolandTR707, ViscoSpaceDrum
+
+// Sequências simples
+sound("bd hh sd hh")
+
+// Sequência mais longa (mais rápida)
+sound("bd bd hh bd rim bd hh bd")
+
+// Uma por ciclo com <>
+sound("<bd bd hh bd rim bd hh bd>")
+
+// Acelerar com *8
+sound("<bd bd hh bd rim bd hh bd>*8")
+
+// Pausas com -
+sound("bd hh - rim - bd hh rim")
+
+// Sub-sequências com []
+sound("bd [hh hh] sd [hh bd] bd - [hh sd] cp")
+
+// Multiplicação para acelerar
+sound("bd hh*2 rim hh*3 bd [- hh*2] rim hh*2")
+
+// Acelerar sub-sequências
+sound("bd [hh rim]*2 bd [hh rim]*1.5")
+
+// Sub-sub-sequências
+sound("bd [[rim rim] hh] bd cp")
+
+// Paralelo com ,
+sound("hh hh hh, bd casio")
+
+// Múltiplas linhas com backticks
+sound(`bd*2, - cp,
+- - - oh, hh*4,
+[- casio]*2`)
+
+// Selecionar números de amostra com n()
+n("0 1 [4 2] 3*2").sound("jazz")
+
+// Exemplos do workshop
+
+// Rock básico
+setcpm(100/4)
+sound("[bd sd]*2, hh*8").bank("RolandTR505")
+
+// House clássico
+sound("bd*4, [- cp]*2, [- hh]*4").bank("RolandTR909")
+
+// We Will Rock You
+setcpm(81/2)
+sound("bd*2 cp").bank("RolandTR707")
+
+// Firecracker do Yellow Magic Orchestra
+setcpm(120/2)
+sound("bd sd, - - - hh - hh - -, - perc -
+perc:1*2")
+.bank("RolandCompurhythm1000")
+
+// Imitação de sequenciador 16 passos
+setcpm(90/4)
+sound(`
+[-  -  oh - ] [-  -  -  - ] [-  -  -  - ] [-  -  -  -
+],
+[hh hh -  - ] [hh -  hh - ] [hh -  hh - ] [hh -  hh - ],
+[-  -  -  - ] [cp -  - 
+- ] [-  -  -  - ] [cp -  -  - ],
+[bd -  -  - ] [-  -  -  bd] [-  -  bd - ] [-  -
+ -  bd]
+`)
+
+// Outro exemplo
+setcpm(88/4)
+sound(`
+[-  -  -  - ] [-  -  -  - ] [-  -  -  - ] [-  -  oh:1 -
+],
+[hh hh hh hh] [hh hh hh hh] [hh hh hh hh] [hh hh -  - ],
+[-  -  -  - ] [cp -  - 
+- ] [-  -  -  - ] [~  cp -  - ],
+[bd bd -  - ] [-  -  bd - ] [bd bd - bd ] [- 
+-  -  - ]
+`).bank("RolandTR808")
+
+// Bateria não convencional
+setcpm(100/2)
+s(`jazz*2,
+insect [crow metal] - -, 
+- space:4 - space:1,
+-
+wind`)

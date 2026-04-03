@@ -1,0 +1,45 @@
+setcpm(140/4)
+
+// Exemplo 1: bateria e melodia simples em paralelo
+_$: stack(
+  s("bd sd bd*2 sd")
+    .gain(0.8),
+  note("0 3 5")
+    .s("gm_piano")
+    .struct("x x [x x] x")
+    .scale("major")
+    .lpf(1200)
+)
+
+// Exemplo 2: banco de samples personalizado
+samples({
+  moog: {
+    g2: 'moog/004_Mighty%20Moog%20G2.wav',
+    g3: 'moog/005_Mighty%20Moog%20G3.wav',
+    g4: 'moog/006_Mighty%20Moog%20G4.wav'
+  }
+}, 'github:tidalcycles/dirt-samples')
+
+_$: note("g2!2 <bb2 c3>!2, <c4@3 [<eb4 bb3> g4 f4]>")
+  .s('moog')
+  .clip(1)
+  .gain(0.5)
+
+// Exemplo 3: padrão de bateria simples com banco oficial
+samples('github:tidalcycles/dirt-samples')
+_$: s("bd sd bd sd,hh*16")
+
+// Exemplo 4: groove tonal com samples adicionais
+samples('shabda:bass:4,hihat:4,rimshot:2')
+
+_$: n("0 1 2 3 0 1 2 3").s('bass')
+_$: n("0 1*2 2 3*2").s('hihat').clip(1)
+_$: n("~ 0 ~ 1 ~ 0 0 1").s('rimshot')
+
+// Exemplo 5: loop e movimentação de início de sample
+samples({ rave: 'rave/AREUREADY.wav' }, 'github:tidalcycles/dirt-samples')
+_$: s("rave")
+  .begin("<0 .25 .5 .75>")
+  .fast(2)
+
+_$: s("casio").loop(1)
